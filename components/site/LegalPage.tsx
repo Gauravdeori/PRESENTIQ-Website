@@ -40,7 +40,7 @@ export function LegalPage({
   return (
     <article className="pb-[72px] md:pb-[120px]">
       <header className="border-b border-rule bg-dots pt-[calc(var(--header-h)+56px)] pb-14 md:pt-[calc(var(--header-h)+88px)] md:pb-20">
-        <div className="container-site flex max-w-[calc(880px+64px)] flex-col gap-6">
+        <div className="container-site flex max-w-[calc(880px+160px)] flex-col gap-6">
           <Eyebrow>{doc.eyebrow}</Eyebrow>
           <h1 className="m-0 text-[clamp(40px,5.4vw,72px)] leading-none font-semibold tracking-[-0.045em]">
             {doc.title}

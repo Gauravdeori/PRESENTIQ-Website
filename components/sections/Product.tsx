@@ -23,7 +23,7 @@ export function Product() {
           <p className="m-0 max-w-[460px] text-[17px] text-ink-soft">{product.body}</p>
         </Reveal>
 
-        <RevealGroup className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] gap-5">
+        <RevealGroup className="grid gap-5 md:grid-cols-2">
           {/* Admin — full width */}
           <RevealItem
             as="article"
