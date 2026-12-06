@@ -1,0 +1,6 @@
+.next
+node_modules
+design
+docs/*.pdf
+package-lock.json
+present-iq-website-build-prompt.md
