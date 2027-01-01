@@ -10,17 +10,17 @@ export const faq: FaqItem[] = [
   {
     question: 'How does Geo-PIN stop proxy attendance?',
     answer:
-      'The PIN only works for five minutes, and it only counts inside the geo-fence the teacher sets, which can be 5 to 50 metres. If someone outside the classroom enters a shared PIN, that check-in is rejected or held as Pending for the teacher to review.',
+      'The PIN only works for five minutes, and it only counts inside the geo-fence the teacher sets, which can be 5 to 50 metres. If someone outside the classroom enters a shared PIN, that check-in is rejected or held for the teacher to review.',
   },
   {
     question: 'What if there’s no internet in the classroom?',
     answer:
-      'The teacher switches to swipe roll call: swipe right for Present, left for Absent. It also covers weak GPS, and every manual entry is audit-logged.',
+      'The teacher switches to a manual roll call fallback. It also covers weak GPS, and every manual entry is audit-logged.',
   },
   {
     question: 'What about students who don’t have a smartphone?',
     answer:
-      'They’re marked through the same swipe roll call, so nobody is left out of the register.',
+      'They’re marked through the same manual roll call fallback, so nobody is left out of the register.',
   },
   {
     question: 'How is the 75% figure calculated?',
@@ -40,7 +40,7 @@ export const faq: FaqItem[] = [
   {
     question: 'Is Present IQ running in colleges today?',
     answer:
-      'Not yet. The student app works today, and the Geo-PIN session flow and admin dashboards are in development. The first pilot is planned with 5 institutions and about 5,000 students.',
+      'Not yet. We’re preparing our first pilot with a small group of partner colleges. Apply through the pilot page if you’d like your department to be considered.',
   },
   {
     question: 'How much does it cost?',

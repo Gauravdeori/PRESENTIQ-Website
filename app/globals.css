@@ -262,13 +262,40 @@
   }
 }
 
-/* Hero entrance: the geo-fence ring draws itself */
+/* Hero entrance: lightweight GPU/SVG animations (no SVG masks, no box-shadow motion) */
 @keyframes ring-draw {
   from {
-    stroke-dashoffset: var(--ring-length);
+    stroke-dashoffset: 100;
   }
   to {
     stroke-dashoffset: 0;
+  }
+}
+
+@keyframes radar-pulse {
+  0% {
+    transform: scale(0.45);
+    opacity: 0.42;
+  }
+  75% {
+    transform: scale(1.04);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.04);
+    opacity: 0;
+  }
+}
+
+@keyframes live-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  75%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
   }
 }
 
@@ -278,7 +305,7 @@
     opacity: 0;
   }
   70% {
-    transform: scale(1.15);
+    transform: scale(1.12);
     opacity: 1;
   }
   100% {
@@ -290,7 +317,7 @@
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -301,7 +328,7 @@
 @keyframes slide-in {
   from {
     opacity: 0;
-    transform: translateX(24px);
+    transform: translateX(18px);
   }
   to {
     opacity: 1;
@@ -309,27 +336,190 @@
   }
 }
 
+@keyframes step-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 /* Hero entrance — CSS only, so it starts on first paint without JS. */
 @utility enter-rise {
-  animation: rise 0.7s var(--ease-out-soft) both;
+  animation: rise 0.55s var(--ease-out-soft) both;
   animation-delay: var(--d, 0ms);
 }
 
 @utility enter-slide {
-  animation: slide-in 0.6s var(--ease-out-soft) both;
+  animation: slide-in 0.5s var(--ease-out-soft) both;
   animation-delay: var(--d, 0ms);
 }
 
 @utility enter-pop {
-  animation: dot-pop 0.45s var(--ease-out-soft) both;
+  animation: dot-pop 0.4s var(--ease-out-soft) both;
   animation-delay: var(--d, 0ms);
 }
 
 @utility enter-ring {
   stroke-dasharray: 100;
-  animation: ring-draw 1.1s var(--ease-out-soft) both;
+  animation: ring-draw 0.85s var(--ease-out-soft) both;
   animation-delay: var(--d, 0ms);
-  --ring-length: 100;
+}
+
+@utility enter-line {
+  stroke-dasharray: 100;
+  animation: ring-draw 0.45s var(--ease-out-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes dash-reveal {
+  from {
+    opacity: 0;
+    stroke-dashoffset: 24;
+  }
+  to {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@utility enter-dash {
+  animation: dash-reveal 0.55s var(--ease-out-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@utility radar-ring {
+  transform-origin: center;
+  animation: radar-pulse 3.8s var(--ease-out-soft) infinite;
+  animation-delay: var(--d, 0.9s);
+}
+
+@utility live-ping {
+  transform-origin: center;
+  animation: live-ping 2.2s var(--ease-out-soft) infinite;
+}
+
+.hero-stage[data-paused='true'] .radar-ring,
+.hero-stage[data-paused='true'] .live-ping {
+  animation-play-state: paused;
+}
+
+/* Story stage spotlighting — pure opacity/border transitions, zero layout shift. */
+.hero-stage [data-part] {
+  transition:
+    opacity 0.35s var(--ease-out-soft),
+    border-color 0.35s var(--ease-out-soft);
+}
+
+.hero-stage[data-stage='1'] [data-part]:not([data-part~='1']),
+.hero-stage[data-stage='2'] [data-part]:not([data-part~='2']),
+.hero-stage[data-stage='3'] [data-part]:not([data-part~='3']) {
+  opacity: 0.5;
+}
+
+.hero-stage[data-stage='1'] [data-focus-ring='1'],
+.hero-stage[data-stage='3'] [data-focus-ring='3'] {
+  border-color: var(--color-ink);
+}
+
+.hero-stage[data-stage='3'] [data-focus-ring='3'] {
+  border-color: var(--color-accent);
+}
+
+.hero-step-bar {
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.hero-step[data-active='true'] .hero-step-bar {
+  animation: step-fill 3.4s linear both;
+}
+
+.hero-stage[data-manual='true'] .hero-step[data-active='true'] .hero-step-bar,
+.hero-stage[data-paused='true'] .hero-step[data-active='true'] .hero-step-bar {
+  animation: none;
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radar-ring,
+  .live-ping {
+    animation: none;
+    opacity: 0;
+  }
+
+  .hero-step[data-active='true'] .hero-step-bar {
+    animation: none;
+    transform: scaleX(1);
+  }
+
+  .campus-drift,
+  .pixel-tile {
+    animation: none !important;
+  }
+}
+
+/* Pixel-art hero background: gentle GPU-only drift + stepped pixel twinkle */
+@keyframes campus-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.02);
+  }
+  50% {
+    transform: translate3d(-10px, -6px, 0) scale(1.045);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.02);
+  }
+}
+
+@keyframes pixel-float {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  20% {
+    opacity: var(--px-o, 0.32);
+  }
+  80% {
+    opacity: var(--px-o, 0.32);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0);
+  }
+}
+
+@utility campus-drift {
+  animation: campus-drift 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+@utility pixel-tile {
+  animation: pixel-float var(--px-t, 6s) steps(8, end) infinite;
+  animation-delay: var(--px-d, 0s);
+}
+
+.hero-bg[data-paused='true'] .campus-drift,
+.hero-bg[data-paused='true'] .pixel-tile {
+  animation-play-state: paused;
+}
+
+.hero-bg-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.25) 0%,
+    rgba(0, 0, 0, 0.6) 36%,
+    rgba(0, 0, 0, 0.95) 62%,
+    rgba(0, 0, 0, 0.9) 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.25) 0%,
+    rgba(0, 0, 0, 0.6) 36%,
+    rgba(0, 0, 0, 0.95) 62%,
+    rgba(0, 0, 0, 0.9) 100%
+  );
 }
 
 /* Bars and heatmap cells grow when their InViewGroup scrolls in. */

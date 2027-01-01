@@ -51,7 +51,7 @@ export const privacyPolicy: LegalDoc = {
             'For a demo, the day and time of day you’d prefer, if you choose them',
           ],
         },
-        `We use these details only to reply to you and to arrange a walkthrough or demo. Each request is stored on our server so it isn’t lost, and sent to our team by email through Resend.`,
+        'We use these details only to reply to you and to arrange a walkthrough or demo.',
         'This website does not set advertising or analytics cookies, and it does not load third-party trackers. Fonts are served from our own domain.',
         `Our hosting provider (${PLACEHOLDER('confirm host')}) may keep standard server logs, such as IP address and browser type, for security and to keep the site running.`,
       ],
@@ -66,9 +66,9 @@ export const privacyPolicy: LegalDoc = {
           list: [
             'Student details: name, roll number, class, section and subjects',
             'Staff and student accounts: email address and sign-in details',
-            'Attendance records for each lecture, with a status of Verified, Pending, Absent or Cancelled',
+            'Attendance records for each lecture',
             `The phone’s location at the moment of check-in, used to confirm the student is inside the classroom geo-fence (${PLACEHOLDER('what is stored, and for how long')})`,
-            'Timetable photos or PDFs that a teacher or student chooses to upload, so the AI parser can read them',
+            'Timetable photos or PDFs that a teacher or student chooses to upload, so they can be parsed into a schedule',
             'Phone numbers of students and parents, if the college turns on SMS or WhatsApp alerts',
           ],
         },
@@ -94,14 +94,7 @@ export const privacyPolicy: LegalDoc = {
       id: 'processors',
       title: 'Services that process data for us',
       blocks: [
-        {
-          list: [
-            'Google Firebase, for sign-in, the database, file storage, server functions and notifications. The app is configured for Google’s asia-south1 (Mumbai) region.',
-            'Google Gemini, called from our server, to read uploaded timetables',
-            `An SMS and WhatsApp provider for alerts (${PLACEHOLDER('confirm provider')})`,
-            'Resend, to email this website’s form requests to our team',
-          ],
-        },
+        'We use trusted third-party infrastructure providers to operate the platform securely—covering authentication, database hosting, file storage, automated timetable parsing, notifications, and email delivery for website enquiries.',
       ],
     },
     {
@@ -117,7 +110,7 @@ export const privacyPolicy: LegalDoc = {
             'Admins see their institution',
           ],
         },
-        `Manual changes, such as overrides and swipe roll calls, are audit-logged, so the attendance trail is tamper-evident. AI keys are kept on the server, never inside the app. ${PLACEHOLDER('encryption and backup details')}`,
+        `Manual changes and overrides are audit-logged to maintain a tamper-evident attendance trail. ${PLACEHOLDER('encryption and backup details')}`,
       ],
     },
     {

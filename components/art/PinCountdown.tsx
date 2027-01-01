@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { prefersReducedMotion } from '@/lib/motion'
 
 function mmss(total: number) {
@@ -9,7 +9,10 @@ function mmss(total: number) {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
 }
 
-/** Live PIN timer: counts down once a second and restarts at 5:00. Static under reduced motion. */
+/**
+ * Live PIN timer: counts down once a second and restarts at 5:00.
+ * Pauses automatically when off-screen, in a background tab, or under reduced motion.
+ */
 export function PinCountdown({
   startSeconds,
   lifetimeSeconds,
@@ -21,21 +24,59 @@ export function PinCountdown({
   label: string
   location: string
 }) {
+  const ref = useRef<HTMLDivElement>(null)
   const [left, setLeft] = useState(startSeconds)
 
   useEffect(() => {
-    if (prefersReducedMotion()) return
-    const id = window.setInterval(() => {
-      setLeft((v) => (v <= 0 ? lifetimeSeconds : v - 1))
-    }, 1000)
-    return () => window.clearInterval(id)
+    const el = ref.current
+    if (!el || prefersReducedMotion()) return
+
+    let inViewport = true
+    let id: number | null = null
+
+    const stop = () => {
+      if (id !== null) {
+        window.clearInterval(id)
+        id = null
+      }
+    }
+
+    const start = () => {
+      if (id !== null || !inViewport || document.hidden) return
+      id = window.setInterval(() => {
+        setLeft((v) => (v <= 0 ? lifetimeSeconds : v - 1))
+      }, 1000)
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inViewport = Boolean(entry?.isIntersecting)
+        if (inViewport) start()
+        else stop()
+      },
+      { threshold: 0.05 },
+    )
+    observer.observe(el)
+
+    const onVisibility = () => {
+      if (document.hidden) stop()
+      else start()
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+
+    start()
+    return () => {
+      stop()
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
   }, [lifetimeSeconds])
 
   const ratio = left / lifetimeSeconds
   return (
-    <div className="flex flex-col gap-[7px]">
+    <div ref={ref} className="flex flex-col gap-[7px]">
       <div className="flex justify-between gap-3 font-mono text-xs text-ink-soft">
-        <span>
+        <span aria-live="off">
           {label} {mmss(left)}
         </span>
         <span>{location}</span>

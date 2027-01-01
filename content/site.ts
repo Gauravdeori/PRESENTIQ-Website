@@ -62,12 +62,22 @@ export const hero = {
     mapLabel: 'Geo-fence · Block C',
     room: { label: 'Room', number: '204' },
     radius: '20 m',
+    rejectedDistance: '1.2 km',
+    legend: {
+      inside: 'Inside 20 m',
+      outside: 'Outside',
+    },
+    verified: {
+      title: 'Check-in verified',
+      body: 'Ananya B. · 8 m inside Room 204',
+    },
     rejected: {
       title: 'Check-in rejected',
       body: 'CSE24-31 entered the correct PIN, but from 1.2 km outside the fence.',
     },
     session: {
       status: 'Live session',
+      mode: 'Geo-PIN',
       course: 'CSE 501 · Operating Systems',
       present: 46,
       enrolled: 58,
@@ -78,8 +88,13 @@ export const hero = {
       lifetimeSeconds: 300,
       location: 'Room 204 · 20 m',
     },
+    steps: [
+      { id: '1', number: '01', label: 'Open PIN', detail: '5-min code issued' },
+      { id: '2', number: '02', label: 'Check 20 m', detail: 'Room GPS verified' },
+      { id: '3', number: '03', label: 'Block proxy', detail: '1.2 km stopped' },
+    ],
     description:
-      'Illustration: a geo-fence of 20 metres around Room 204 in Block C. Ten students are checked in inside the fence. One check-in from 1.2 km away is rejected. A live Operating Systems session shows PIN 7249, 46 of 58 students in, expiring in 4 minutes 12 seconds.',
+      'Interactive illustration: Step 1, a teacher opens a live Operating Systems session in Room 204 with 5-minute PIN 7249 and 46 of 58 students checked in. Step 2, a 20-metre geo-fence around the classroom floor plan confirms ten students inside, including Ananya B. verified 8 metres inside. Step 3, CSE24-31 enters the correct PIN from 1.2 kilometres outside the fence, so a dashed blocked path stops at the boundary and marks the check-in rejected.',
   },
 }
 
@@ -270,8 +285,8 @@ export const privacySection = {
       body: 'Overrides and swipe roll calls are audit-logged, so the attendance trail is tamper-evident.',
     },
     {
-      title: 'AI runs on the server',
-      body: 'Timetable photos are parsed by a server-side function. No AI keys are stored inside the app on your phone.',
+      title: 'Secure processing by default',
+      body: 'Uploaded timetable photos are processed securely on our platform solely to build your class schedule.',
     },
   ],
   link: { label: 'Read the privacy policy', href: '/privacy' },
@@ -299,39 +314,20 @@ export const audience = {
 
 export const nextSteps = {
   eyebrow: '08 — What’s next',
-  heading: 'Prototype built. Pilot next.',
-  body: 'The student app works today. The Geo-PIN session flow and admin dashboards are being built now. Then we take Present IQ into real classrooms.',
+  heading: 'Coming to classrooms next.',
+  body: 'We’re bringing Present IQ into real classrooms through a focused initial pilot with partner colleges before opening wider availability.',
   pilot: {
     tag: 'Planned',
     title: 'The first pilot',
     scale: [
-      { value: '5', label: 'institutions' },
-      { value: '~5,000', label: 'students' },
+      { value: '1 dept', label: 'recommended starting scope' },
+      { value: 'No hardware', label: 'to install on campus' },
     ],
-    testsTitle: 'What it will test',
+    testsTitle: 'What’s included',
     tests: [
-      'How accurate GPS is inside concrete buildings',
-      'How reliable the swipe roll call fallback is',
-      'How much time is actually saved',
-    ],
-  },
-  roadmap: {
-    title: 'Where it goes after that',
-    note: 'Plans, not promises. The order may change.',
-    phases: [
-      {
-        phase: 'Now',
-        title: 'Attendance & compliance',
-        body: 'Dual-mode attendance, dashboards, the compliance engine, Eligibility Tracker, AI timetable import',
-      },
-      { phase: 'V2.0', title: 'Academics', body: 'Timetable and internal marks' },
-      { phase: 'V2.5', title: 'Campus admin', body: 'Fees, digital ID and communication' },
-      { phase: 'V3.0', title: 'Campus life', body: 'Library, hostel and placement' },
-      {
-        phase: 'V3.5+',
-        title: 'Connected campus',
-        body: 'AI insights, LMS integration and ERP connectors',
-      },
+      'Guided onboarding and timetable setup',
+      'Live attendance sessions with manual fallback',
+      'Direct support throughout the semester',
     ],
   },
 }

@@ -1,13 +1,12 @@
-import { Reveal, RevealGroup } from '@/components/ui/Reveal'
-import { RevealItem } from '@/components/ui/RevealItem'
+import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { Tag } from '@/components/ui/Tag'
 import { nextSteps } from '@/content/site'
 import { cn } from '@/lib/cn'
 
-/** Chapter 08 — the planned pilot and the longer roadmap (dossier §16). */
+/** Chapter 08 — the upcoming pilot programme. */
 export function WhatsNext() {
-  const { pilot, roadmap } = nextSteps
+  const { pilot } = nextSteps
   return (
     <section id="next" aria-labelledby="next-title" className="border-t border-rule section-y">
       <div className="container-site flex flex-col gap-14">
@@ -41,7 +40,7 @@ export function WhatsNext() {
                     )}
                   >
                     <dt className="text-[13px] text-muted">{s.label}</dt>
-                    <dd className="m-0 font-mono text-[34px] leading-none tracking-[-0.04em]">
+                    <dd className="m-0 font-mono text-[26px] leading-none tracking-[-0.03em] sm:text-[30px]">
                       {s.value}
                     </dd>
                   </div>
@@ -62,58 +61,6 @@ export function WhatsNext() {
               </div>
             </div>
           </Reveal>
-        </div>
-
-        {/* Roadmap */}
-        <div className="flex flex-col gap-6">
-          <Reveal className="flex flex-wrap items-baseline justify-between gap-3">
-            <h3 className="m-0 text-[22px] font-semibold tracking-[-0.02em]">{roadmap.title}</h3>
-            <p className="m-0 font-mono text-xs text-muted">{roadmap.note}</p>
-          </Reveal>
-          <RevealGroup
-            as="ol"
-            className="relative m-0 grid list-none gap-0 p-0 md:grid-cols-5 md:gap-5"
-          >
-            {roadmap.phases.map((phase, i) => {
-              const current = i === 0
-              return (
-                <RevealItem
-                  as="li"
-                  key={phase.phase}
-                  className="relative flex gap-5 pb-8 md:flex-col md:gap-4 md:pb-0"
-                >
-                  {/* Node, plus a track to the next phase: vertical on mobile, horizontal on desktop */}
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      'relative z-10 mt-1 block size-3.5 shrink-0 rounded-full border-2 border-ink md:mt-0',
-                      current ? 'bg-ink' : 'bg-paper',
-                    )}
-                  />
-                  {i < roadmap.phases.length - 1 && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-[22px] bottom-0 left-[6.5px] w-px bg-rule md:top-[6.5px] md:right-[-20px] md:bottom-auto md:left-3.5 md:h-px md:w-auto"
-                    />
-                  )}
-                  <div className="flex flex-col gap-1.5">
-                    <span
-                      className={cn(
-                        'font-mono text-xs tracking-[0.08em] uppercase',
-                        current ? 'text-ink' : 'text-muted',
-                      )}
-                    >
-                      {phase.phase}
-                    </span>
-                    <span className="text-[17px] leading-tight font-semibold tracking-[-0.015em]">
-                      {phase.title}
-                    </span>
-                    <span className="text-sm text-ink-soft">{phase.body}</span>
-                  </div>
-                </RevealItem>
-              )
-            })}
-          </RevealGroup>
         </div>
       </div>
     </section>

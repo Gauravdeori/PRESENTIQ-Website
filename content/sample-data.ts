@@ -6,9 +6,9 @@
 export const sampleLabel = 'Sample'
 
 /** Hero map — student dots inside a 340×340 fence box (px from top-left). */
-export const fenceDots: { x: number; y: number }[] = [
+export const fenceDots: { x: number; y: number; verified?: boolean }[] = [
   { x: 115, y: 75 },
-  { x: 195, y: 65 },
+  { x: 195, y: 65, verified: true },
   { x: 260, y: 115 },
   { x: 55, y: 155 },
   { x: 270, y: 185 },
