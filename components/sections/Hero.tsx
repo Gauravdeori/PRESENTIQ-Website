@@ -16,7 +16,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative overflow-hidden border-b border-rule bg-dots pt-[calc(var(--header-h)+52px)] pb-[68px] md:pt-[calc(var(--header-h)+80px)] md:pb-[96px]"
+      className="relative overflow-hidden border-b border-rule bg-hero-glow pt-[calc(var(--header-h)+52px)] pb-[68px] md:pt-[calc(var(--header-h)+80px)] md:pb-[96px]"
     >
       <HeroPixelBg />
       <div className="relative z-10 container-site grid grid-cols-[repeat(auto-fit,minmax(min(100%,480px),1fr))] items-center gap-12 lg:gap-16">

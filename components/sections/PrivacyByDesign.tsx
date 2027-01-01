@@ -1,11 +1,11 @@
 import Link from 'next/link'
 import { Check } from '@/components/ui/Check'
-import { Reveal, RevealGroup } from '@/components/ui/Reveal'
-import { RevealItem } from '@/components/ui/RevealItem'
+import { ReadMore } from '@/components/ui/ReadMore'
+import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { privacySection as p } from '@/content/site'
 
-/** Chapter 06 — what the product uses, what it never needs, and the rules around access. */
+/** Chapter 06 — compact privacy ledger, with role/audit details behind Read more. */
 export function PrivacyByDesign() {
   return (
     <section
@@ -13,7 +13,7 @@ export function PrivacyByDesign() {
       aria-labelledby="privacy-title"
       className="border-t border-rule section-y"
     >
-      <div className="container-site flex flex-col gap-14">
+      <div className="container-site flex flex-col gap-12">
         <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <Reveal className="flex flex-col gap-6">
             <SectionHeading id="privacy-title" eyebrow={p.eyebrow} heading={p.heading} />
@@ -66,26 +66,24 @@ export function PrivacyByDesign() {
           </Reveal>
         </div>
 
-        <RevealGroup
-          as="ul"
-          className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-5 p-0"
-        >
-          {p.principles.map((item, i) => (
-            <RevealItem
-              as="li"
-              key={item.title}
-              className="flex card-hover flex-col gap-3 rounded-2xl border border-rule bg-paper-raised p-7"
-            >
-              <span aria-hidden="true" className="font-mono text-[13px] text-muted">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <h3 className="m-0 text-xl leading-tight font-semibold tracking-[-0.02em]">
-                {item.title}
-              </h3>
-              <p className="m-0 text-[15px] text-ink-soft">{item.body}</p>
-            </RevealItem>
-          ))}
-        </RevealGroup>
+        <ReadMore label="Read access & security rules" openLabel="Hide access rules">
+          <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-5 p-0">
+            {p.principles.map((item, i) => (
+              <li
+                key={item.title}
+                className="flex card-hover flex-col gap-3 rounded-2xl border border-rule bg-paper-raised p-7"
+              >
+                <span aria-hidden="true" className="font-mono text-[13px] text-muted">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <h3 className="m-0 text-xl leading-tight font-semibold tracking-[-0.02em]">
+                  {item.title}
+                </h3>
+                <p className="m-0 text-[15px] text-ink-soft">{item.body}</p>
+              </li>
+            ))}
+          </ul>
+        </ReadMore>
       </div>
     </section>
   )

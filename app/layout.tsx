@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
+import { IntroSplash } from '@/components/site/IntroSplash'
 import { site, siteUrl } from '@/content/site'
 import './globals.css'
 
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#F3F2EE',
+  themeColor: '#F4F2EC',
   colorScheme: 'light',
 }
 
@@ -52,14 +53,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "document.documentElement.classList.add('js');setTimeout(function(){if(!window.__piqReveal)document.documentElement.classList.add('no-reveal')},4000)",
+              "document.documentElement.classList.add('js');setTimeout(function(){if(!window.__piqReveal)document.documentElement.classList.add('no-reveal')},4000);try{if(sessionStorage.getItem('piq_intro_seen')||window.matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.setAttribute('data-intro-skip','true')}catch(e){}",
           }}
         />
       </head>
       <body>
         <noscript>
-          <style>{`.grow-y,.grow-x,.fade-cell,[data-reveal]{transform:none!important;opacity:1!important}`}</style>
+          <style>{`.grow-y,.grow-x,.fade-cell,[data-reveal]{transform:none!important;opacity:1!important}.intro-splash{display:none!important}`}</style>
         </noscript>
+        <IntroSplash />
         <a href="#main" className="sr-only-focusable">
           Skip to content
         </a>

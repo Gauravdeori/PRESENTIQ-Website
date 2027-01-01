@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { inView, prefersReducedMotion } from '@/lib/motion'
 
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3)
@@ -25,7 +25,7 @@ export function CountUp({
 }) {
   const ref = useRef<HTMLSpanElement>(null)
   const [display, setDisplay] = useState(value)
-  const nf = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 })
+  const nf = useMemo(() => new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }), [locale])
   const format = (n: number) => `${prefix}${nf.format(n)}${suffix}`
 
   useEffect(() => {

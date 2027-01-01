@@ -16,7 +16,7 @@ export function Header() {
     <header className="site-header pointer-events-none sticky top-0 z-30 -mb-[var(--header-h)] h-[var(--header-h)] pt-3">
       <ScrollFlag />
       <div className="container-site">
-        <div className="header-bar pointer-events-auto relative flex h-[60px] items-center justify-between gap-4 rounded-2xl border border-rule bg-[rgba(251,250,247,0.88)] pr-2 pl-4">
+        <div className="header-bar pointer-events-auto relative flex h-[60px] items-center justify-between gap-4 rounded-2xl border border-rule bg-[rgba(253,252,249,0.9)] pr-2 pl-4">
           <Link href="/" className="flex min-h-11 items-center no-underline">
             <Wordmark priority className="max-[399px]:[--mark-h:26px]!" />
           </Link>

@@ -78,6 +78,7 @@ export function HeroPixelBg() {
             alt=""
             fill
             priority
+            quality={72}
             sizes="100vw"
             className="object-cover object-[72%_bottom] opacity-60 mix-blend-multiply md:object-[62%_center] md:opacity-75"
             style={{ imageRendering: 'pixelated' }}
